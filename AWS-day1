@@ -1,1 +1,69 @@
+# Day 1: AWS Cloud Basics (Beginner Notes)
 
+## 1) What is AWS Cloud?
+- Amazon’s public cloud platform offering on-demand compute, storage, networking, databases, analytics, AI/ML, and more.
+- Pay-as-you-go; elastic scaling; global infrastructure (Regions & Availability Zones).
+- Shared Responsibility Model: AWS secures the cloud; you secure what you run in it (config, IAM, data, apps).
+
+## 2) Why Use AWS?
+- No upfront hardware; rapid provisioning.
+- Global reach: many Regions and AZs for latency + resilience.
+- Wide range of managed services to reduce ops toil.
+- Cost flexibility: on-demand, Savings Plans/Reserved Instances, Spot.
+
+## 3) AWS Global Infrastructure Basics
+- **Regions**: Separate geographic areas (e.g., us-east-1, eu-west-1).
+- **Availability Zones (AZs)**: Isolated data centers inside a Region; design for high availability using multiple AZs.
+- **Edge Network**: CloudFront (CDN) + Global Accelerator for performance.
+
+## 4) Core AWS Services (Starter Set)
+- Compute: **EC2** (VMs), **Lambda** (serverless), **ECS/EKS** (containers), **Lightsail** (simplified).
+- Storage: **S3** (object), **EBS** (block for EC2), **EFS** (shared file).
+- Networking: **VPC**, subnets, **Internet Gateway**, **NAT Gateway**, **Route 53** (DNS), **Elastic Load Balancing**.
+- Databases: **RDS** (managed SQL), **DynamoDB** (NoSQL), **ElastiCache** (Redis/Memcached).
+- Security & Identity: **IAM** (users/roles/policies), **KMS** (encryption keys), **Secrets Manager**/**SSM Parameter Store**.
+
+## 5) Service Models (in AWS terms)
+- **IaaS**: EC2, VPC, EBS, basic networking.
+- **PaaS/Managed**: RDS, Elastic Beanstalk, Amazon MQ/Managed Kafka, App Runner.
+- **Serverless/FaaS**: Lambda, API Gateway, EventBridge, Step Functions, DynamoDB.
+- **SaaS on AWS**: AWS-managed apps (e.g., QuickSight) + third-party SaaS integrations.
+
+## 6) Deployment Models
+- **Public Cloud**: Standard AWS accounts.
+- **Hybrid**: **Direct Connect** / **Site-to-Site VPN**, **Outposts**, **Storage Gateway**.
+- **Edge**: **CloudFront**, **Lambda@Edge**, **Global Accelerator**.
+- **Multi-Account**: Use AWS Organizations for separation, billing, and guardrails.
+
+## 7) Key Principles to Mention
+- Design for **high availability**: spread across AZs; use managed load balancers.
+- **Security first**: IAM least privilege, avoid root, enable MFA, encrypt at rest/in transit, use VPC security groups/NACLs.
+- **Cost awareness**: tagging, budgets/alarms, right-size EC2, choose proper storage classes (S3 Standard vs. IA vs. Glacier).
+- **Infrastructure as Code**: start with **CloudFormation** or **Terraform**; use **AWS CLI**/**SDKs** for automation.
+- **Monitoring/Logging**: **CloudWatch** (metrics/logs/alarms), **CloudTrail** (API audit), **Config** (drift).
+
+## 8) Simple Analogies for the Video
+- **EC2**: Renting a virtual server by the hour/second.
+- **S3**: An infinite, durable “hard drive” on the internet for files/objects.
+- **Lambda**: Pay only when your function runs; scales automatically.
+- **RDS**: Managed database where AWS handles backups/patching/high availability.
+
+## 9) Beginner-Friendly Hands-On Ideas (pick one to demo)
+- Host a **static website on S3** + **CloudFront** + **Route 53** (if you have a domain).
+- Deploy a simple **Lambda + API Gateway** “Hello World.”
+- Launch an **EC2** instance in a public subnet and SSH/HTTP in via a security group rule.
+
+## 10) Quick Safety & Setup Checklist
+- Create an **IAM admin user**; disable root keys; enable **MFA** on root and admin.
+- Turn on **AWS Budgets** + alerts; set a low monthly threshold.
+- Use **individual IAM users/roles**; avoid sharing credentials; prefer **IAM roles** for EC2/Lambda.
+- Default to **private subnets** for backends; use **public subnets** only for load balancers/bastions.
+- Encrypt S3 buckets by default; block public access unless explicitly needed.
+
+## 11) Suggested Flow for Your Day 1 Video
+1. Why cloud and why AWS (quick hook).
+2. Regions/AZs explained with a simple diagram.
+3. Core services tour (EC2, S3, IAM, VPC, RDS, Lambda).
+4. Service vs. deployment models (IaaS/PaaS/Serverless; Public/Hybrid).
+5. Quick demo (S3 static site or Lambda “Hello”).
+6. Close with cost + security best practices and what’s next (Day 2 deeper dive).
