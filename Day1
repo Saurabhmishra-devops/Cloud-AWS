@@ -1,0 +1,62 @@
+# Day 1: Basics of Cloud Computing
+
+## 1) What is Cloud Computing?
+- On-demand access to compute, storage, networking, and services over the internet.
+- Pay-as-you-go pricing; elastic (scale up/down as needed); managed infrastructure.
+- Shared responsibility: provider manages the underlying hardware; you manage your workloads.
+
+## 2) Why Use the Cloud?
+- No upfront hardware costs; faster time to market.
+- Scalability and elasticity for variable workloads.
+- Global availability (regions + zones).
+- Managed services reduce ops overhead (DBaaS, serverless, analytics).
+- Reliability and security features baked in (redundancy, IAM, encryption).
+
+## 3) Cloud Deployment Models
+- **Public Cloud**: Shared infrastructure, owned/operated by a provider (AWS, Azure, GCP).
+- **Private Cloud**: Dedicated to one organization (on-prem or hosted).
+- **Hybrid Cloud**: Mix of on-prem/private + public; data/apps move between.
+- **Multi-Cloud**: Using multiple public cloud providers; avoid lock-in, leverage best-of-breed.
+
+## 4) Cloud Service Models
+- **IaaS (Infrastructure as a Service)**: VMs, storage, networks; you manage OS and apps.
+- **PaaS (Platform as a Service)**: Managed runtime/platform; you focus on code (e.g., App Service, Heroku).
+- **SaaS (Software as a Service)**: Fully managed applications delivered over the web (e.g., Gmail, Salesforce).
+- (Optionally mention) **FaaS/Serverless**: Event-driven functions; auto-scale, pay-per-invoke (e.g., AWS Lambda).
+
+## 5) Core Building Blocks
+- Compute: VMs, containers, serverless functions.
+- Storage: Object (S3/Blob), Block (EBS/Disk), File (EFS/Filestore).
+- Networking: VPC/VNet, subnets, load balancers, CDN, VPN.
+- Databases: Relational (RDS/Cloud SQL), NoSQL (DynamoDB/Firestore), caches (Redis/Memcached).
+- Identity & Security: IAM, roles/policies, KMS, certs, secrets.
+
+## 6) Key Characteristics & Principles
+- Elasticity & scalability.
+- High availability & fault tolerance (regions/zones).
+- Reliability/SLA considerations.
+- Security-in-depth (least privilege, encryption, logging).
+- Cost model: pay-as-you-go, reserved/commitment, spot/preemptible.
+
+## 7) Common Use Cases
+- Web/mobile backends, ecommerce.
+- Data analytics/warehousing.
+- AI/ML workloads.
+- Backup/DR and archival.
+- Media streaming and CDN.
+- IoT ingestion and processing.
+
+## 8) Major Providers (just name-drop)
+- AWS, Azure, Google Cloud (GCP), plus others (OCI, IBM Cloud, Alibaba Cloud).
+
+## 9) Simple Examples to Explain in the Video
+- IaaS: Renting a VM instead of buying a server.
+- PaaS: Deploying code to a managed app service without managing OS/patching.
+- SaaS: Using email/CRM via browser with no infra management.
+- Serverless: Run a function on an event (file upload or HTTP call); scales to zero.
+
+## 10) Quick Tips for Beginners
+- Start with free tiers and budgets/alerts to control cost.
+- Learn IAM early—avoid using root accounts; use least privilege.
+- Practice with a simple app: static site + object storage + CDN + HTTPS.
+- Understand regions vs. availability zones when planning resilience.
